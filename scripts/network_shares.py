@@ -9,7 +9,6 @@ import os
 import plistlib
 import sys
 
-
 def get_network_shares():
     '''Uses system profiler to get network shares for this machine.'''
     cmd = ['/usr/sbin/system_profiler', 'SPNetworkVolumeDataType', '-xml']
@@ -18,10 +17,8 @@ def get_network_shares():
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     (output, unused_error) = proc.communicate()
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+
+        plist = plistlib.loads(output)
         # system_profiler xml is an array
         sp_dict = plist[0]
         items = sp_dict['_items']
@@ -50,7 +47,7 @@ def flatten_network_shares(array):
                 device['automounted'] = 1
         out.append(device)
     return out
-
+    
 
 def main():
     """Main"""
@@ -61,13 +58,11 @@ def main():
     result = flatten_network_shares(info)
 
     # Write network_shares results to cache
+
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'network_shares.plist')
-    try:
-        plistlib.writePlist(result, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
-            plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
+    with open(output_plist, 'wb') as fp:
+        plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
 
 if __name__ == "__main__":
     main()
