@@ -3,5 +3,8 @@
     "noshares": "No Network Shares",
     "reporttitle": "Network Shares Report",
     "fsmtnonname": "Mount Directory",
-    "automounted": "Automount"
+    "automounted": "Automount",
+    "tooltips": {
+        "network_shares": "Network shares: share name and client count."
+    }
 }

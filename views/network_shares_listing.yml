@@ -1,4 +1,4 @@
-i18n_title: network_shares.reporttitle
+i18n_title: network_shares.clienttab
 not_null_column: name
 table:
   - column: machine.computer_name
