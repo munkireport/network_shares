@@ -1,9 +1,4 @@
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/network_shares/network_shares" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<h2><i class="fa fa-share-alt"></i> <span data-i18n="network_shares.clienttab"></span></h2>
+<h2><span data-i18n="network_shares.clienttab"></span></h2>
 
 <div id="network_shares-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 <!-- Content target — must not reuse the pane id (network_shares-tab) or .html() wipes the title -->

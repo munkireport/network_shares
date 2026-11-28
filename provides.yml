@@ -1,4 +1,3 @@
-icon: fa-share-alt
 client_tabs:
     network_shares-tab:
         view: network_shares_tab
